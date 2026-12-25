@@ -1,0 +1,7 @@
+'use strict';
+/* Listing widget. Works for any pet from the details in its own address, so the host page needs no database or account. */
+const Q = new URLSearchParams(location.search), num = (k, lo, hi) => { const v = Q.get(k); return v !== null && v !== '' && Number.isFinite(+v) ? Math.min(hi, Math.max(lo, +v)) : null; };
+const known = DEMO.find(p => p.id === Q.get('pet')), waited = Math.floor(num('waited', 0, 3650) ?? 0);
+const p = known || { name: (Q.get('name') || 'This pet').slice(0, 24), dog: num('dog', 0, 1), age_months: num('age', 0, 300), male: Q.get('sex') ? +(Q.get('sex') === 'm') : null, female: Q.get('sex') ? +(Q.get('sex') === 'f') : null, breed: (Q.get('breed') || '').slice(0, 60), black: Q.get('coat') ? +(Q.get('coat') === 'black') : null, quantity: num('quantity', 1, 20) ?? 1, photos: num('photos', 0, 30), neutered: num('neutered', 0, 1), injury: num('injury', 0, 2) };
+const c = UH.curve(p, waited), nm = esc(p.name);
+$('#w').innerHTML = `<h1>Help care for ${nm} until adoption</h1><p>${waited > 90 ? `${nm} has waited more than 90 days, longer than our records cover.` : `<b>${in100(1 - c[TURN])} in 100</b> similar pets are adopted in the next 30 days. If ${nm} isn't, the next person takes over.`}</p>${relay(c)}<div class="go"><a class="btn" target="_blank" rel="noopener" href="index.html${known ? '#turn-' + known.id : ''}">Take a turn from RM1 a day</a><span>Until Home. Demo, no real payments.</span></div>`;

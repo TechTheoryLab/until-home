@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Until Home: take a 30-day turn caring for a rescue pet</title>
+<meta name="description" content="Take a 30-day turn caring for a rescue pet. You stop paying the day they are adopted, and the next person takes over if they are still waiting.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 15 16 4l12 11v13H4z' fill='%2300523c'/><circle cx='16' cy='20' r='4' fill='%23ffb51f'/></svg>">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#pets"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 4l12 11v13H4z" fill="currentColor"/><circle cx="16" cy="20" r="4" fill="#ffb51f"/></svg>Until Home</a>
+  <nav aria-label="Main"><a href="#pets">Pets</a><a href="#mine">My turns</a><a href="#desk">Rescuer desk</a><a href="#numbers">The numbers</a></nav>
+</header>
+<aside class="demo" aria-label="Demo controls"><span>Demo: 12 real past listings, simulated payments. <b id="today"></b></span>
+  <span class="demo-actions"><button type="button" id="skip7" class="small">Skip 7 days ahead</button><button type="button" id="reset" class="small quiet">Start over</button></span></aside>
+<main id="main" tabindex="-1"><p class="loading">Loading the pets. If nothing appears in a few seconds, please refresh the page.</p></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
+<footer><p>Pet photos and listing details: PetFinder.my, from the starter data for the AI Fur Good hackathon, shown only to demonstrate this system. These are past listings, not pets you can help today. Until Home is an independent open-source demo (code: MIT). No money moves on this page, and nothing you type leaves your device.</p><p><a href="listing.html">See the widget on an example listing page</a></p></footer>
+<noscript><p class="wrap">This demo needs JavaScript, because the prediction model runs in your browser.</p></noscript>
+<script src="model-data.js"></script><script src="model.js"></script><script src="demo-data.js"></script><script src="common.js"></script><script src="app.js"></script>
+</body></html>
